@@ -11,6 +11,17 @@ export type BlogPostSummary = {
 };
 
 export const blogPosts: BlogPostSummary[] = [
+            {
+        href: "/posts/ppldetention-ppl-process-detection",
+        headerContent: "PPLDetention: Giving Detention to PPL Processes from a Normal Context",
+        subHeaderContent: "28 Nov 2026",
+        imagePath: "/post-images/ppldetention/card.svg",
+        imageAlt: "PPL process protection and execution flow",
+        imageWidth: 135,
+        imageHeight: 51,
+        postContent: "An investigation into Windows PPL process access checks and how protected security processes can still be suspended or slowed.",
+        sub: false
+    },
     {
         href: "/posts/paint-it-blue-reverse-win32k",
         headerContent: "Paint It Blue: Reversing Win32k's Callbacks",

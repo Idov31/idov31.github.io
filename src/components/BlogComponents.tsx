@@ -36,6 +36,7 @@ interface BlogPrologueProps {
     title: string;
     date: string;
     projectLink: string;
+    headerLinkType?: 'profile';
 }
 
 const subscribeToHydration = (): (() => void) => () => undefined;
@@ -122,7 +123,7 @@ export function InlineCode({text}: InlineCodeProps) {
     );
 }
 
-export function BlogPrologue({title, date, projectLink} : BlogPrologueProps) {
+export function BlogPrologue({title, date, projectLink, headerLinkType} : BlogPrologueProps) {
     return (
         <div className="pb-8 border-b border-borderSubtle">
             <ArticleTelemetry title={title}/>
@@ -132,15 +133,23 @@ export function BlogPrologue({title, date, projectLink} : BlogPrologueProps) {
                 <span className="text-txtMuted text-sm">Ido Veltzman</span>
             </div>
             <div className="flex flex-row gap-4 pt-5 flex-wrap">
-                <ImageLink href={projectLink} imagePath="/post-images/GithubStar.svg" alt="star"/>
-                <ImageLink href={`${projectLink}/fork`} imagePath="/post-images/GithubFork.svg" alt="fork"/>
-                <ImageLink
-                    href="https://github.com/Idov31"
-                    imagePath="/post-images/GithubFollow.svg"
-                    alt="follow"
-                    width={125}
-                    height={150}
-                />
+                {headerLinkType === 'profile' ? (
+                    <ImageLink href={projectLink} imagePath="/post-images/GithubFollow.svg" alt="GitHub profile" width={125} height={150}/>
+                ) : (
+                    <>
+                        <ImageLink href={projectLink} imagePath="/post-images/GithubStar.svg" alt="star"/>
+                        <ImageLink href={`${projectLink}/fork`} imagePath="/post-images/GithubFork.svg" alt="fork"/>
+                    </>
+                )}
+                {headerLinkType !== 'profile' && (
+                    <ImageLink
+                        href="https://github.com/Idov31"
+                        imagePath="/post-images/GithubFollow.svg"
+                        alt="follow"
+                        width={125}
+                        height={150}
+                    />
+                )}
             </div>
         </div>
     );
