@@ -36,7 +36,7 @@ interface CompilerState {
 
 const processor = unified().use(remarkParse).use(remarkGfm).use(remarkFrontmatter, ['yaml']).use(remarkDirective);
 const requiredFrontmatterKeys = ['formatVersion', 'slug', 'title', 'date', 'projectLink', 'summary', 'cardImage', 'cardImageAlt'] as const;
-const allowedFrontmatterKeys = new Set([...requiredFrontmatterKeys, 'cardImageWidth', 'cardImageHeight', 'sub']);
+const allowedFrontmatterKeys = new Set([...requiredFrontmatterKeys, 'cardImageWidth', 'cardImageHeight', 'sub', 'headerLinkType']);
 
 export async function compilePost(markdown: string, sourcePath = '<input>'): Promise<CompilePostResult> {
     const state: CompilerState = { diagnostics: [], codeBlocks: [] };
@@ -115,6 +115,8 @@ function parseFrontmatter(node: MarkdownNode, state: CompilerState): PostFrontma
     const title = stringValue('title');
     const date = stringValue('date');
     const projectLink = stringValue('projectLink');
+    const headerLinkType = values.headerLinkType;
+    if (headerLinkType !== undefined && headerLinkType !== 'profile') addDiagnostic(state, node, "Frontmatter 'headerLinkType' must be 'profile'.", 'validation');
     const summary = stringValue('summary');
     const cardImage = stringValue('cardImage');
     const cardImageAlt = stringValue('cardImageAlt');
@@ -129,7 +131,7 @@ function parseFrontmatter(node: MarkdownNode, state: CompilerState): PostFrontma
     if (!isPublicImagePath(cardImage)) addDiagnostic(state, node, "Frontmatter 'cardImage' must be a /post-images/ path without traversal.", 'validation');
     if (state.diagnostics.length > 0) return undefined;
 
-    return { formatVersion: 1, slug, title, date, projectLink, summary, cardImage, cardImageAlt, cardImageWidth: width, cardImageHeight: height, sub };
+    return { formatVersion: 1, slug, title, date, projectLink, headerLinkType: headerLinkType === 'profile' ? 'profile' : undefined, summary, cardImage, cardImageAlt, cardImageWidth: width, cardImageHeight: height, sub };
 }
 
 function renderBlock(node: MarkdownNode, state: CompilerState): string {
@@ -438,7 +440,7 @@ export default function ${componentName}() {
 
     return (
         <div className="card-surface rounded-xl p-6 lg:p-8 animate-fade-in post-content">
-            <BlogPrologue title={${expression(frontmatter.title)}} date={${expression(date)}} projectLink={${expression(frontmatter.projectLink)}} />
+            <BlogPrologue title={${expression(frontmatter.title)}} date={${expression(date)}} projectLink={${expression(frontmatter.projectLink)}}${frontmatter.headerLinkType === 'profile' ? ' headerLinkType="profile"' : ''} />
             <div className="pt-4">
                 <article>
                     <TableOfContents />

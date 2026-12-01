@@ -4,6 +4,7 @@ export interface PostFrontmatter {
     title: string;
     date: string;
     projectLink: string;
+    headerLinkType?: 'profile';
     summary: string;
     cardImage: string;
     cardImageAlt: string;

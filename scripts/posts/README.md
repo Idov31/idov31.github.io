@@ -18,7 +18,7 @@ npm run post:publish -- drafts/my-post.md
 
 ## Frontmatter
 
-Every draft starts with this YAML mapping. `cardImageWidth`, `cardImageHeight`, and `sub` are optional and default to `135`, `51`, and `false`.
+Every draft starts with this YAML mapping. `cardImageWidth`, `cardImageHeight`, and `sub` are optional and default to `135`, `51`, and `false`. Set `headerLinkType: "profile"` when `projectLink` points to a GitHub profile so the header shows a single profile button.
 
 ```yaml
 ---
